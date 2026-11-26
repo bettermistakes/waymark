@@ -1,0 +1,42 @@
+---
+description: Pin Waymark Webflow MCP to this repo only — never use plugin or other-repo MCPs
+alwaysApply: true
+---
+
+# Webflow MCP — Waymark (this repo only)
+
+## MCP server (REQUIRED)
+
+- **MCP server name:** `webflow-waymark`
+- Config: `.cursor/mcp.json` → `url: https://mcp.webflow.com/mcp` only
+- **Never** use `plugin-webflow-webflow` or any other repo’s Webflow MCP connection
+- **Never** fall back to another Webflow MCP if this one is missing, unauthenticated, or shows 0 tools — ask the user to fix/authenticate `webflow-waymark` instead
+
+## Site pin
+
+| Field | Value |
+| --- | --- |
+| Display name | Waymark |
+| Short name / subdomain | `waymark-bm-staging` |
+| Site ID | `64a3c873c4968010f637b2dc` |
+| Staging URL | https://waymark-bm-staging.webflow.io |
+| Live URL(s) | https://www.waymarkcare.com , https://waymarkcare.com |
+| Custom code host | Netlify — https://waymark-code.netlify.app (this repo’s JS/CSS) |
+
+Do **not** target other Webflow sites that share a “waymark” name but different IDs (e.g. `waymark.webflow.io`, `waymark-staging.webflow.io`).
+
+## Safety
+
+- Do not publish, edit CMS, or change Designer content until `webflow-waymark` is authenticated, shows tools (> 0), and site/workspace access has been verified for Site ID `64a3c873c4968010f637b2dc` only.
+
+## Troubleshooting (0 tools)
+
+If `webflow-waymark` is green but shows 0 tools:
+
+1. Disable the Webflow plugin MCP (`plugin-webflow-webflow`) in this workspace
+2. Logout/clear auth on `webflow-waymark`
+3. Authenticate again
+4. In OAuth, select the correct workspace and CHECK this site (greyed-out = not owner/admin → will stay at 0 tools)
+5. Confirm UI shows ~37 tools, not 0
+
+Healthy log signal: `auth=valid` (not `auth=unknown`)

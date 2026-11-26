@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "webflow-waymark": {
+      "url": "https://mcp.webflow.com/mcp"
+    }
+  }
+}
